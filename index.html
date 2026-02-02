@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYPHICS - Cipher Decoder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="gradient-bg"></div>
+
+    <div class="container">
+        <!-- Simple Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <span class="logo-text">CYPHICS</span>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="decrypt">Decrypt</button>
+            <button class="tab-btn" data-tab="encrypt">Encrypt</button>
+            <button class="tab-btn" data-tab="info">Cipher Info</button>
+            <button class="tab-btn" data-tab="blogs">Blogs</button>
+        </div>
+
+        <!-- Decrypt Tab -->
+        <div class="tool-wrapper tab-content active" data-tab="decrypt">
+            <div class="tool-grid">
+                <!-- Input Side -->
+                <div class="tool-section">
+                    <h2 class="section-title">Input</h2>
+                    
+                    <div class="form-group">
+                        <label for="text">Encrypted Text</label>
+                        <textarea 
+                            id="text"
+                            placeholder="Enter cipher text..."
+                        ></textarea>
+                    </div>
+
+                    <div class="controls-row">
+                        <div class="form-group">
+                            <label for="cipherType">Cipher Type</label>
+                            <select id="cipherType">
+                                <optgroup label="Substitution Ciphers">
+                                    <option value="caesar">Caesar Cipher</option>
+                                    <option value="atbash">Atbash Cipher</option>
+                                    <option value="rot13">ROT13</option>
+                                    <option value="affine">Affine Cipher</option>
+                                </optgroup>
+                                <optgroup label="Transposition Ciphers">
+                                    <option value="reverse">Reverse Text</option>
+                                    <option value="railfence">Rail Fence</option>
+                                </optgroup>
+                                <optgroup label="Other">
+                                    <option value="morse">Morse Code</option>
+                                    <option value="vigenere">Vigenère Cipher</option>
+                                    <option value="binary">Binary</option>
+                                    <option value="base64">Base64</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="shiftContainer">
+                            <label for="shift">Shift/Key</label>
+                            <input 
+                                type="text" 
+                                id="shift"
+                                value="3"
+                                placeholder="3"
+                            >
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="decode">
+                        Decode →
+                    </button>
+                </div>
+
+                <!-- Output Side -->
+                <div class="tool-section output-section">
+                    <h2 class="section-title">Output</h2>
+                    <div class="output-content" id="output">
+                        Your decoded message will appear here...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Encrypt Tab -->
+        <div class="tool-wrapper tab-content" data-tab="encrypt">
+            <div class="tool-grid">
+                <!-- Input Side -->
+                <div class="tool-section">
+                    <h2 class="section-title">Input</h2>
+                    
+                    <div class="form-group">
+                        <label for="encryptText">Plain Text</label>
+                        <textarea 
+                            id="encryptText"
+                            placeholder="Enter text to encrypt..."
+                        ></textarea>
+                    </div>
+
+                    <div class="controls-row">
+                        <div class="form-group">
+                            <label for="encryptCipherType">Cipher Type</label>
+                            <select id="encryptCipherType">
+                                <optgroup label="Substitution Ciphers">
+                                    <option value="caesar">Caesar Cipher</option>
+                                    <option value="atbash">Atbash Cipher</option>
+                                    <option value="rot13">ROT13</option>
+                                    <option value="affine">Affine Cipher</option>
+                                </optgroup>
+                                <optgroup label="Transposition Ciphers">
+                                    <option value="reverse">Reverse Text</option>
+                                    <option value="railfence">Rail Fence</option>
+                                </optgroup>
+                                <optgroup label="Other">
+                                    <option value="morse">Morse Code</option>
+                                    <option value="vigenere">Vigenère Cipher</option>
+                                    <option value="binary">Binary</option>
+                                    <option value="base64">Base64</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="encryptShiftContainer">
+                            <label for="encryptShift">Shift/Key</label>
+                            <input 
+                                type="text" 
+                                id="encryptShift"
+                                value="3"
+                                placeholder="3"
+                            >
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="encode">
+                        Encode →
+                    </button>
+                </div>
+
+                <!-- Output Side -->
+                <div class="tool-section output-section">
+                    <h2 class="section-title">Output</h2>
+                    <div class="output-content" id="encryptOutput">
+                        Your encrypted message will appear here...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Tab -->
+        <div class="tool-wrapper tab-content" data-tab="info">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📝 Caesar Cipher</h3>
+                    <p>A substitution cipher where each letter is shifted by a fixed number of positions in the alphabet. Named after Julius Caesar who used it for private correspondence.</p>
+                    <p><strong>Example:</strong> With shift 3, 'HELLO' → 'KHOOR'</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🔄 ROT13</h3>
+                    <p>A special case of Caesar cipher with a fixed shift of 13. Because there are 26 letters, ROT13 is its own inverse - applying it twice returns the original text.</p>
+                    <p><strong>Example:</strong> 'HELLO' → 'URYYB'</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🔁 Atbash Cipher</h3>
+                    <p>A monoalphabetic substitution cipher where the alphabet is reversed. 'A' maps to 'Z', 'B' to 'Y', and so on. Originally used in the Hebrew alphabet.</p>
+                    <p><strong>Example:</strong> 'HELLO' → 'SVOOL'</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🔢 Affine Cipher</h3>
+                    <p>A type of monoalphabetic substitution cipher using mathematical functions. Each letter is encrypted using the formula: E(x) = (ax + b) mod 26.</p>
+                    <p><strong>Example:</strong> With a=5, b=8, 'HELLO' → 'RCLLA'</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>↔️ Reverse Text</h3>
+                    <p>A simple transposition cipher that reverses the order of characters in the text. The last character becomes first, and so on.</p>
+                    <p><strong>Example:</strong> 'HELLO' → 'OLLEH'</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🚂 Rail Fence Cipher</h3>
+                    <p>A transposition cipher that writes the message in a zigzag pattern across multiple 'rails', then reads it off row by row.</p>
+                    <p><strong>Example:</strong> 'HELLO' with 2 rails → 'HLOEL'</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>📡 Morse Code</h3>
+                    <p>An encoding method that uses dots (.) and dashes (-) to represent letters and numbers. Developed in the 1830s for telegraph communication.</p>
+                    <p><strong>Example:</strong> 'SOS' → '... --- ...'</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🔐 Vigenère Cipher</h3>
+                    <p>A polyalphabetic substitution cipher using a keyword. Each letter of the keyword determines the shift for the corresponding plaintext letter.</p>
+                    <p><strong>Example:</strong> 'HELLO' with key 'KEY' → 'RIJVS'</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>💾 Binary</h3>
+                    <p>Converts text to binary (base-2) representation. Each character is represented as a sequence of 0s and 1s using ASCII encoding.</p>
+                    <p><strong>Example:</strong> 'HI' → '01001000 01001001'</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🔡 Base64</h3>
+                    <p>An encoding scheme that converts binary data to ASCII text using 64 different characters. Commonly used for transmitting data over text-based protocols.</p>
+                    <p><strong>Example:</strong> 'HELLO' → 'SEVMTE8='</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blogs Tab -->
+        <div class="tool-wrapper tab-content" data-tab="blogs">
+            <div class="blog-list" id="blogList">
+                <article class="blog-card" data-blog="substitution">
+                    <div class="blog-date">Feb 01, 2026</div>
+                    <h3>The Evolution of Substitution Ciphers</h3>
+                    <p>From simple Caesar shifts to complex polyalphabetic systems, explore how substitution ciphers evolved over centuries to protect military and diplomatic secrets.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+
+                <article class="blog-card" data-blog="vigenere">
+                    <div class="blog-date">Jan 28, 2026</div>
+                    <h3>Vigenère: The Unbreakable Cipher?</h3>
+                    <p>For centuries, the Vigenère cipher was considered unbreakable. Discover how frequency analysis and the Kasiski examination finally cracked this polyalphabetic cipher.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+                
+                <article class="blog-card" data-blog="history">
+                    <div class="blog-date">Jan 22, 2026</div>
+                    <h3>History of Cryptography</h3>
+                    <p>From ancient Caesar ciphers to modern encryption, explore how cryptography has evolved over millennia to protect our secrets and shape world history.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+                
+                <article class="blog-card" data-blog="classical">
+                    <div class="blog-date">Jan 18, 2026</div>
+                    <h3>Why Classical Ciphers Still Matter</h3>
+                    <p>Understanding classical ciphers provides foundational knowledge for modern cryptography, information security, and helps us appreciate the mathematics behind encryption.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+                
+                <article class="blog-card" data-blog="morse">
+                    <div class="blog-date">Jan 12, 2026</div>
+                    <h3>Morse Code in the Digital Age</h3>
+                    <p>Despite being invented in the 1830s, Morse code continues to find relevance in modern communication systems, from aviation to amateur radio and accessibility tools.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+                
+                <article class="blog-card" data-blog="frequency">
+                    <div class="blog-date">Jan 08, 2026</div>
+                    <h3>Breaking Caesar: Frequency Analysis</h3>
+                    <p>Learn how simple letter frequency analysis can crack even the most carefully encrypted Caesar cipher messages, and why this technique revolutionized cryptanalysis.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+
+                <article class="blog-card" data-blog="transposition">
+                    <div class="blog-date">Jan 03, 2026</div>
+                    <h3>Transposition vs Substitution</h3>
+                    <p>Understanding the fundamental difference between transposition and substitution ciphers, and how combining them creates stronger encryption systems.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+
+                <article class="blog-card" data-blog="affine">
+                    <div class="blog-date">Dec 29, 2025</div>
+                    <h3>The Mathematics of Affine Ciphers</h3>
+                    <p>Dive into the mathematical foundations of affine ciphers, exploring modular arithmetic and why certain key values make encryption reversible.</p>
+                    <a href="#" class="blog-link">Read more →</a>
+                </article>
+            </div>
+
+            <!-- Blog Detail View -->
+            <div class="blog-detail" id="blogDetail" style="display: none;">
+                <button class="back-btn" id="backToBlogList">← Back to Blogs</button>
+                <article class="blog-article">
+                    <div class="blog-date" id="blogDetailDate"></div>
+                    <h1 id="blogDetailTitle"></h1>
+                    <div id="blogDetailContent"></div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 CYPHICS | Ishanvi Anand</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
